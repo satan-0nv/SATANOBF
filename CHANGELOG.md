@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Changed
+- Small strong_xor literals (under 24 bytes) no longer embed a per-literal seed and nonce; their keys are emitted as bytes via `fromhex()`. On `pyarmor_profiles.py` the output dropped from 109,694 to 69,813 bytes.
+- plain_xor keys are now emitted as bytes via `fromhex()` instead of an int tuple, so the number pass no longer re-encodes them. On `pyarmor_profiles.py` the output dropped from 111,648 to 62,175 bytes.
+- `--encryption-password-env` with `--xor` now fails with an error that explains the conflict.
+- Removed unused encoder classes and `transform_source` from `transform.py`; the live pipeline is `transform_v125.py`.
+
+### Notes
+- `encoding_rounds` has no effect under `strong_xor`; the BLAKE2s keystream does not use rounds.
+- `--runtime python` output requires `satanobf_runtime.py` next to the generated file.
+- Linux and macOS are not tested for the C runtimes.
+- The strong_xor seed is embedded in the output: this is obfuscation, not encryption.
+- Known: `vars()` at module level exposes internal helper names under `strong_xor`.
+
+## [2.1.1] - 2026-12-17
+
 ### Added
 - Added CPython 3.15 to package classifiers, Windows native-runtime builds, Rust transpiler tests, and versioned release assets.
 

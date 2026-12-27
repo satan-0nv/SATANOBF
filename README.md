@@ -45,6 +45,8 @@ This keeps the output as Python source and ships `satanobf_runtime.py` plus the 
 satanobf obfuscate .\main.py --level 5 --runtime python -o .\dist
 ~~~
 
+Keep `satanobf_runtime.py` in the same folder as the generated file: the output imports it and fails with `ModuleNotFoundError` without it.
+
 For self-contained source output with no VM binary and no companion runtime module:
 
 ~~~powershell

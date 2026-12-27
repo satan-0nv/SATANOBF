@@ -434,7 +434,10 @@ def _run_obfuscate(args: argparse.Namespace) -> int:
         if args.runtime != "vm":
             raise SatanObfError("--encryption-password-env requires --runtime vm.")
         if args.xor:
-            raise SatanObfError("--encryption-password-env cannot be combined with --xor.")
+            raise SatanObfError(
+                "--encryption-password-env cannot be combined with --xor: password mode already "
+                "encrypts the VM payload with AES-256-GCM. Remove --xor."
+            )
         if not args.encryption_password_env.isidentifier():
             raise SatanObfError("--encryption-password-env must be a valid environment variable name.")
         secret_value = os.environ.get(args.encryption_password_env)

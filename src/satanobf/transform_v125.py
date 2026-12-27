@@ -371,10 +371,9 @@ class _LiteralEncoder(ast.NodeTransformer):
         elif small:
             arguments = [data_argument, self._bytes_from_hex(parameters)]
         else:
-            arguments = [
-                data_argument,
-                ast.Tuple(elts=[ast.Constant(value=value) for value in parameters], ctx=ast.Load()),
-            ]
+            # Keys travel as bytes via fromhex(), not as an int tuple, so a later
+            # number-encoding pass cannot re-encode them (same reason as the small path).
+            arguments = [data_argument, self._bytes_from_hex(bytes(parameters))]
         call = ast.Call(func=function, args=arguments, keywords=[])
         self.used = True
         return ast.copy_location(call, node)
