@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-19
+
 ### Changed
 - Small strong_xor literals (under 24 bytes) no longer embed a per-literal seed and nonce; their keys are emitted as bytes via `fromhex()`. On `pyarmor_profiles.py` the output dropped from 109,694 to 69,813 bytes.
 - plain_xor keys are now emitted as bytes via `fromhex()` instead of an int tuple, so the number pass no longer re-encodes them. On `pyarmor_profiles.py` the output dropped from 111,648 to 62,175 bytes.
